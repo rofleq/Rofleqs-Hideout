@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b18">
-  <title>Rofleq's Hideout — Christmas Edition</title>
+  <meta name="theme-color" content="#071712">
+  <title>Rofleq's Hideout | Winter Wonderland</title>
 
   <style>
     * {
@@ -13,48 +13,91 @@
     }
 
     html, body {
+      margin: 0;
       width: 100%;
       height: 100%;
-      margin: 0;
       overflow: hidden;
-      background: #071b18;
+      background: #071712;
     }
 
     iframe {
-      display: block;
       width: 100%;
       height: 100%;
-      border: 0;
+      border: none;
+      display: block;
     }
   </style>
 </head>
 
 <body>
 
-  <iframe
-    id="hideout"
-    src="index.html"
-    title="Rofleq's Hideout Christmas Edition">
-  </iframe>
+<iframe id="hideout" src="index.html" title="Rofleq's Hideout"></iframe>
 
-  <script>
-    // Loads the Christmas theme without modifying original files.
-    const site = document.getElementById('hideout');
+<script>
+  const site = document.getElementById("hideout");
 
-    site.addEventListener('load', () => {
-      const seasonalStyle =
-        site.contentDocument.createElement('link');
+  site.addEventListener("load", () => {
+    const doc = site.contentDocument;
 
-      seasonalStyle.rel = 'stylesheet';
-      seasonalStyle.href = 'css/christmas.css';
+    if (!doc) return;
 
-      site.contentDocument.head.appendChild(seasonalStyle);
+    // Load Christmas stylesheet
+    const stylesheet = doc.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "css/christmas.css";
+    doc.head.appendChild(stylesheet);
 
-      site.contentDocument.documentElement.classList.add(
-        'christmas-edition'
-      );
-    });
-  </script>
+    doc.documentElement.classList.add("christmas-edition");
+
+    // Snowfall container
+    const snow = doc.createElement("div");
+    snow.className = "christmas-snow";
+    snow.setAttribute("aria-hidden", "true");
+
+    const flakes = ["❄", "❅", "❆", "✻", "✼", "·", "✧"];
+
+    for (let i = 0; i < 75; i++) {
+      const flake = doc.createElement("span");
+
+      flake.className = "snowflake";
+      flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+
+      flake.style.setProperty("--x", Math.random() * 100 + "vw");
+      flake.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+      flake.style.setProperty("--duration", (9 + Math.random() * 17) + "s");
+      flake.style.setProperty("--delay", (-Math.random() * 25) + "s");
+      flake.style.setProperty("--size", (9 + Math.random() * 17) + "px");
+      flake.style.setProperty("--opacity", (0.25 + Math.random() * 0.65));
+
+      snow.appendChild(flake);
+    }
+
+    doc.body.appendChild(snow);
+
+    // Christmas lights
+    const lights = doc.createElement("div");
+    lights.className = "christmas-lights";
+    lights.setAttribute("aria-hidden", "true");
+
+    const colors = ["red", "green", "gold", "blue"];
+
+    for (let i = 0; i < 32; i++) {
+      const bulb = doc.createElement("span");
+      bulb.className = "christmas-bulb " + colors[i % 4];
+      bulb.style.setProperty("--light-delay", (i * 0.13) + "s");
+      lights.appendChild(bulb);
+    }
+
+    doc.body.appendChild(lights);
+
+    // Decorative winter label
+    const label = doc.createElement("div");
+    label.className = "winter-label";
+    label.innerHTML = "<span>✦</span> WINTER EDITION <span>✦</span>";
+
+    doc.body.appendChild(label);
+  });
+</script>
 
 </body>
 </html>
