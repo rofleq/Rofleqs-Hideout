@@ -1,0 +1,246 @@
+
+/* ==========================================
+   ROFLEQ'S HIDEOUT — CHRISTMAS EDITION
+   ========================================== */
+
+:root {
+  --bg: #061713;
+  --sidebar: #081f19;
+  --panel: #0d2820;
+  --panel2: #123329;
+
+  --text: #f4fff8;
+  --muted: #a5c5b4;
+
+  --green: #4be18a;
+  --green2: #8affb5;
+
+  --theme: #c92d3a;
+  --theme2: #f15b65;
+
+  --theme-soft: rgba(201, 45, 58, .15);
+  --theme-border: rgba(241, 91, 101, .48);
+  --theme-glow: rgba(201, 45, 58, .2);
+
+  --checker-opacity: .055;
+}
+
+/* BACKGROUND */
+
+body {
+  background-color: #061713;
+
+  background-image:
+    radial-gradient(
+      ellipse at 50% -20%,
+      rgba(30, 112, 72, .23),
+      transparent 60%
+    );
+}
+
+/* SNOWFALL */
+
+body::after {
+  content: "";
+
+  position: fixed;
+  inset: -100px 0 0;
+
+  z-index: 20;
+  pointer-events: none;
+
+  opacity: .48;
+
+  background-image:
+    radial-gradient(
+      2px 2px at 35px 45px,
+      #fff 98%,
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 105px 125px,
+      #e8fff5 98%,
+      transparent
+    ),
+    radial-gradient(
+      2.5px 2.5px at 185px 75px,
+      #fff 98%,
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 255px 185px,
+      #e8fff5 98%,
+      transparent
+    ),
+    radial-gradient(
+      2px 2px at 315px 35px,
+      #fff 98%,
+      transparent
+    );
+
+  background-size: 350px 230px;
+
+  animation: christmasSnow 17s linear infinite;
+}
+
+@keyframes christmasSnow {
+  from {
+    transform: translateY(-30px);
+  }
+
+  to {
+    transform: translateY(230px);
+  }
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  border-right: 1px solid rgba(104, 201, 145, .2);
+
+  background:
+    linear-gradient(
+      180deg,
+      #0b291f 0%,
+      #071b16 100%
+    );
+}
+
+.sidebar::before {
+  content: "✦  ✧  ✦";
+
+  display: block;
+
+  position: absolute;
+  top: 12px;
+  left: 0;
+
+  width: 100%;
+
+  text-align: center;
+
+  color: #e7c978;
+  letter-spacing: 9px;
+  font-size: 12px;
+
+  opacity: .8;
+  pointer-events: none;
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(104, 201, 145, .2);
+}
+
+/* BRAND COLORS */
+
+.brand-green {
+  color: #58e895 !important;
+}
+
+.brand-red,
+.red-accent {
+  color: #f16a72 !important;
+}
+
+/* TOP BAR */
+
+.topbar {
+  background: rgba(7, 29, 23, .92);
+
+  border-bottom: 1px solid rgba(104, 201, 145, .2);
+
+  backdrop-filter: blur(12px);
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+  background:
+    linear-gradient(
+      120deg,
+      rgba(16, 68, 48, .65),
+      rgba(91, 22, 31, .28)
+    );
+
+  border: 1px solid rgba(104, 201, 145, .22);
+
+  box-shadow:
+    0 12px 45px rgba(0, 0, 0, .18),
+    inset 0 1px rgba(255,255,255,.035);
+}
+
+/* CARDS AND PANELS */
+
+.game-card,
+.setting-box,
+.settings-panel,
+.about-content {
+  border-color: rgba(104, 201, 145, .2);
+}
+
+.game-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 49, 38, .98),
+      rgba(12, 34, 28, .98)
+    );
+}
+
+.game-card:hover {
+  border-color: rgba(88, 232, 149, .55);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, .25),
+    0 0 22px rgba(88, 232, 149, .08);
+}
+
+/* BUTTONS */
+
+.theme-option,
+.settings-button,
+button {
+  transition:
+    filter .2s ease,
+    transform .2s ease;
+}
+
+.theme-option:hover,
+.settings-button:hover {
+  filter: brightness(1.15);
+}
+
+/* FESTIVE DECORATION */
+
+.main-content::before {
+  content: "❄  ✦  ❄  ✦  ❄  ✦  ❄  ✦  ❄";
+
+  display: block;
+
+  width: 100%;
+
+  padding: 3px 0 10px;
+
+  text-align: center;
+
+  color: rgba(221, 245, 229, .55);
+
+  font-size: 13px;
+  letter-spacing: 9px;
+
+  pointer-events: none;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
