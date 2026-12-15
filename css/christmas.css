@@ -1,246 +1,702 @@
 
-/* ==========================================
-   ROFLEQ'S HIDEOUT — CHRISTMAS EDITION
-   ========================================== */
+/* ==================================================
+   ROFLEQ'S HIDEOUT
+   WINTER WONDERLAND / CHRISTMAS EDITION
+   ================================================== */
 
 :root {
-  --bg: #061713;
-  --sidebar: #081f19;
-  --panel: #0d2820;
-  --panel2: #123329;
+    --bg: #061510;
+    --sidebar: #081d16;
+    --panel: #0c241b;
+    --panel2: #123126;
 
-  --text: #f4fff8;
-  --muted: #a5c5b4;
+    --text: #f2fff8;
+    --muted: #9db9aa;
 
-  --green: #4be18a;
-  --green2: #8affb5;
+    --green: #42e58b;
+    --green2: #91ffc0;
 
-  --theme: #c92d3a;
-  --theme2: #f15b65;
+    --theme: #c83243;
+    --theme2: #f15d70;
 
-  --theme-soft: rgba(201, 45, 58, .15);
-  --theme-border: rgba(241, 91, 101, .48);
-  --theme-glow: rgba(201, 45, 58, .2);
+    --theme-soft: rgba(200, 50, 67, .15);
+    --theme-border: rgba(200, 50, 67, .45);
+    --theme-glow: rgba(200, 50, 67, .2);
 
-  --checker-opacity: .055;
+    --checker-opacity: .035;
+    --checker-speed: 30s;
 }
 
-/* BACKGROUND */
+/* ==================================================
+   BACKGROUND
+   ================================================== */
 
 body {
-  background-color: #061713;
-
-  background-image:
-    radial-gradient(
-      ellipse at 50% -20%,
-      rgba(30, 112, 72, .23),
-      transparent 60%
-    );
+    background: #061510 !important;
+    color: #f2fff8;
 }
 
-/* SNOWFALL */
+body::before {
+    opacity: .035 !important;
+    background:
+        linear-gradient(
+            45deg,
+            #48b985 25%,
+            transparent 25%,
+            transparent 75%,
+            #48b985 75%
+        ),
+        linear-gradient(
+            45deg,
+            #48b985 25%,
+            transparent 25%,
+            transparent 75%,
+            #48b985 75%
+        ) !important;
+
+    background-size: 100px 100px !important;
+    background-position: 0 0, 50px 50px !important;
+}
 
 body::after {
-  content: "";
-
-  position: fixed;
-  inset: -100px 0 0;
-
-  z-index: 20;
-  pointer-events: none;
-
-  opacity: .48;
-
-  background-image:
-    radial-gradient(
-      2px 2px at 35px 45px,
-      #fff 98%,
-      transparent
-    ),
-    radial-gradient(
-      1.5px 1.5px at 105px 125px,
-      #e8fff5 98%,
-      transparent
-    ),
-    radial-gradient(
-      2.5px 2.5px at 185px 75px,
-      #fff 98%,
-      transparent
-    ),
-    radial-gradient(
-      1.5px 1.5px at 255px 185px,
-      #e8fff5 98%,
-      transparent
-    ),
-    radial-gradient(
-      2px 2px at 315px 35px,
-      #fff 98%,
-      transparent
-    );
-
-  background-size: 350px 230px;
-
-  animation: christmasSnow 17s linear infinite;
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(29, 150, 94, .16),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 10%,
+            rgba(177, 35, 57, .13),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(65, 147, 180, .10),
+            transparent 55%
+        ),
+        rgba(3, 12, 9, .68) !important;
 }
 
-@keyframes christmasSnow {
-  from {
-    transform: translateY(-30px);
-  }
+/* ==================================================
+   SNOWFALL
+   ================================================== */
 
-  to {
-    transform: translateY(230px);
-  }
+.christmas-snow {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
 }
 
-/* SIDEBAR */
+.snowflake {
+    position: absolute;
+    top: -40px;
+    left: var(--x);
+
+    color: #f1fff9;
+    font-size: var(--size);
+    opacity: var(--opacity);
+
+    text-shadow:
+        0 0 5px rgba(210, 255, 239, .8),
+        0 0 13px rgba(150, 230, 255, .45);
+
+    user-select: none;
+
+    animation:
+        snowfall var(--duration) var(--delay) linear infinite,
+        snowSway 4s ease-in-out infinite alternate;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+    }
+
+    100% {
+        transform:
+            translate3d(var(--drift), 110vh, 0)
+            rotate(720deg);
+    }
+}
+
+@keyframes snowSway {
+    from {
+        margin-left: -8px;
+    }
+
+    to {
+        margin-left: 8px;
+    }
+}
+
+/* ==================================================
+   CHRISTMAS LIGHTS
+   ================================================== */
+
+.christmas-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 27px;
+    z-index: 10001;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+
+    pointer-events: none;
+
+    border-top: 3px solid rgba(30, 35, 28, .8);
+
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .5));
+}
+
+.christmas-bulb {
+    position: relative;
+    width: 10px;
+    height: 14px;
+    margin-top: 5px;
+
+    border-radius: 45% 45% 50% 50%;
+
+    animation: bulbGlow 2s ease-in-out infinite alternate;
+    animation-delay: var(--light-delay);
+}
+
+.christmas-bulb::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 3px;
+
+    width: 4px;
+    height: 5px;
+
+    background: #777;
+    border-radius: 2px;
+}
+
+.christmas-bulb.red {
+    background: #ff4356;
+    box-shadow: 0 0 8px #ff4356, 0 0 18px #ff4356;
+}
+
+.christmas-bulb.green {
+    background: #4bff91;
+    box-shadow: 0 0 8px #4bff91, 0 0 18px #4bff91;
+}
+
+.christmas-bulb.gold {
+    background: #ffdc75;
+    box-shadow: 0 0 8px #ffdc75, 0 0 18px #ffdc75;
+}
+
+.christmas-bulb.blue {
+    background: #70caff;
+    box-shadow: 0 0 8px #70caff, 0 0 18px #70caff;
+}
+
+@keyframes bulbGlow {
+    from {
+        filter: brightness(.65);
+    }
+
+    to {
+        filter: brightness(1.5);
+    }
+}
+
+/* ==================================================
+   WINTER LABEL
+   ================================================== */
+
+.winter-label {
+    position: fixed;
+    bottom: 17px;
+    right: 20px;
+
+    z-index: 9997;
+    pointer-events: none;
+
+    color: rgba(199, 255, 222, .65);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    text-shadow: 0 0 12px rgba(76, 255, 154, .3);
+}
+
+.winter-label span {
+    color: #e8c878;
+    margin: 0 5px;
+}
+
+/* ==================================================
+   SIDEBAR
+   ================================================== */
 
 .sidebar {
-  border-right: 1px solid rgba(104, 201, 145, .2);
+    background:
+        linear-gradient(
+            180deg,
+            #102d20 0%,
+            #091d15 45%,
+            #06140f 100%
+        ) !important;
 
-  background:
-    linear-gradient(
-      180deg,
-      #0b291f 0%,
-      #071b16 100%
-    );
+    border-right: 1px solid rgba(89, 204, 139, .25) !important;
+
+    box-shadow: 8px 0 35px rgba(0, 0, 0, .15);
 }
 
-.sidebar::before {
-  content: "✦  ✧  ✦";
+.sidebar-top {
+    position: relative;
+}
 
-  display: block;
+.sidebar-top::before {
+    content: "✦  ❄  ✦";
 
-  position: absolute;
-  top: 12px;
-  left: 0;
+    display: block;
+    text-align: center;
 
-  width: 100%;
+    color: #e8ce85;
+    font-size: 13px;
+    letter-spacing: 9px;
 
-  text-align: center;
+    margin-bottom: 13px;
+    opacity: .85;
+}
 
-  color: #e7c978;
-  letter-spacing: 9px;
-  font-size: 12px;
+.logo {
+    filter: drop-shadow(0 0 8px rgba(78, 238, 144, .15));
+}
 
-  opacity: .8;
-  pointer-events: none;
+.logo:hover {
+    filter:
+        drop-shadow(0 0 12px rgba(78, 238, 144, .55))
+        brightness(1.1) !important;
+}
+
+.version {
+    color: #b7d7bf !important;
+}
+
+/* Navigation */
+
+.nav-item {
+    color: #a9c4b4 !important;
+    border-radius: 9px !important;
+}
+
+.nav-item:hover {
+    background: rgba(69, 204, 125, .11) !important;
+    border-color: rgba(69, 204, 125, .3) !important;
+    transform: translateX(3px);
+}
+
+.nav-item.active {
+    color: #76efa5 !important;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(42, 190, 106, .2),
+            rgba(42, 190, 106, .04)
+        ) !important;
+
+    border-color: rgba(76, 225, 137, .4) !important;
+
+    box-shadow:
+        inset 3px 0 #55e88e,
+        0 0 20px rgba(69, 220, 130, .08) !important;
+}
+
+.nav-item.active .nav-icon {
+    color: #8affb3 !important;
 }
 
 .sidebar-footer {
-  border-top: 1px solid rgba(104, 201, 145, .2);
+    border-top: 1px solid rgba(90, 204, 140, .2) !important;
+    color: #b2d7bc !important;
 }
 
-/* BRAND COLORS */
-
-.brand-green {
-  color: #58e895 !important;
-}
-
-.brand-red,
-.red-accent {
-  color: #f16a72 !important;
-}
-
-/* TOP BAR */
+/* ==================================================
+   TOPBAR
+   ================================================== */
 
 .topbar {
-  background: rgba(7, 29, 23, .92);
+    background: rgba(7, 27, 19, .88) !important;
 
-  border-bottom: 1px solid rgba(104, 201, 145, .2);
+    border-bottom: 1px solid rgba(93, 211, 143, .22) !important;
 
-  backdrop-filter: blur(12px);
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 5px 30px rgba(0, 0, 0, .15);
 }
 
-/* WELCOME SECTION */
+.topbar-title {
+    text-shadow: 0 0 20px rgba(69, 220, 130, .1);
+}
+
+.brand-green {
+    color: #6af0a0 !important;
+}
+
+.brand-red {
+    color: #f4777e !important;
+}
+
+/* Online status */
+
+.online-status {
+    color: #b5d4c1 !important;
+}
+
+.online-dot {
+    box-shadow: 0 0 9px #54f29a !important;
+}
+
+/* ==================================================
+   MAIN CONTENT
+   ================================================== */
+
+.main-content {
+    background: transparent !important;
+}
 
 .welcome-section {
-  background:
-    linear-gradient(
-      120deg,
-      rgba(16, 68, 48, .65),
-      rgba(91, 22, 31, .28)
-    );
+    position: relative;
+    overflow: hidden;
 
-  border: 1px solid rgba(104, 201, 145, .22);
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            rgba(218, 60, 80, .15),
+            transparent 55%
+        ),
+        linear-gradient(
+            125deg,
+            rgba(20, 83, 53, .75),
+            rgba(8, 36, 27, .95) 60%,
+            rgba(55, 22, 31, .7)
+        ) !important;
 
-  box-shadow:
-    0 12px 45px rgba(0, 0, 0, .18),
-    inset 0 1px rgba(255,255,255,.035);
+    border: 1px solid rgba(115, 222, 155, .28) !important;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, .2),
+        inset 0 1px rgba(255, 255, 255, .08),
+        0 0 30px rgba(57, 195, 112, .06) !important;
 }
 
-/* CARDS AND PANELS */
+.welcome-section::after {
+    content: "❄";
 
-.game-card,
-.setting-box,
-.settings-panel,
-.about-content {
-  border-color: rgba(104, 201, 145, .2);
+    position: absolute;
+    right: 30px;
+    top: 10px;
+
+    font-size: 100px;
+    color: rgba(220, 255, 239, .07);
+
+    pointer-events: none;
+    transform: rotate(15deg);
 }
+
+.welcome-section h1 {
+    color: #f3fff7 !important;
+    text-shadow: 0 0 25px rgba(103, 239, 160, .15);
+}
+
+.welcome-section p {
+    color: #bad9c5 !important;
+}
+
+/* ==================================================
+   SECTION HEADERS
+   ================================================== */
+
+.section-kicker {
+    color: #7aeba5 !important;
+    letter-spacing: 3px;
+}
+
+.section-header h2 {
+    color: #f0fff5 !important;
+}
+
+/* ==================================================
+   GAME CARDS
+   ================================================== */
 
 .game-card {
-  background:
-    linear-gradient(
-      145deg,
-      rgba(17, 49, 38, .98),
-      rgba(12, 34, 28, .98)
-    );
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(19, 53, 39, .98),
+            rgba(8, 30, 22, .98)
+        ) !important;
+
+    border: 1px solid rgba(99, 195, 135, .2) !important;
+
+    border-radius: 13px !important;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .16);
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease !important;
+}
+
+.game-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #56e99a,
+            #e8d18b,
+            #ef6373,
+            transparent
+        );
+
+    opacity: .65;
+    z-index: 2;
 }
 
 .game-card:hover {
-  border-color: rgba(88, 232, 149, .55);
+    transform: translateY(-6px) scale(1.012) !important;
 
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, .25),
-    0 0 22px rgba(88, 232, 149, .08);
+    border-color: rgba(91, 237, 151, .6) !important;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .3),
+        0 0 25px rgba(73, 221, 134, .12) !important;
 }
 
-/* BUTTONS */
-
-.theme-option,
-.settings-button,
-button {
-  transition:
-    filter .2s ease,
-    transform .2s ease;
+.game-image {
+    overflow: hidden;
 }
 
-.theme-option:hover,
+.game-image img {
+    transition: transform .45s ease, filter .3s ease;
+}
+
+.game-card:hover .game-image img {
+    transform: scale(1.055);
+    filter: brightness(1.08);
+}
+
+.game-info {
+    background: transparent !important;
+}
+
+.game-title {
+    color: #f0fff6 !important;
+}
+
+.game-meta {
+    color: #a9c8b5 !important;
+}
+
+.red-accent {
+    color: #ff7881 !important;
+}
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+
+.settings-button {
+    background: rgba(52, 153, 94, .12) !important;
+    border: 1px solid rgba(96, 211, 142, .25) !important;
+    color: #a5f5c1 !important;
+    border-radius: 9px !important;
+}
+
 .settings-button:hover {
-  filter: brightness(1.15);
+    background: rgba(52, 190, 110, .25) !important;
+    box-shadow: 0 0 18px rgba(71, 226, 135, .2);
+    transform: rotate(30deg);
 }
 
-/* FESTIVE DECORATION */
-
-.main-content::before {
-  content: "❄  ✦  ❄  ✦  ❄  ✦  ❄  ✦  ❄";
-
-  display: block;
-
-  width: 100%;
-
-  padding: 3px 0 10px;
-
-  text-align: center;
-
-  color: rgba(221, 245, 229, .55);
-
-  font-size: 13px;
-  letter-spacing: 9px;
-
-  pointer-events: none;
+.play-small {
+    background: #176b43 !important;
+    color: white !important;
+    border: 1px solid rgba(106, 255, 166, .25) !important;
+    transition: all .2s ease !important;
 }
 
-/* REDUCED MOTION */
+.play-small:hover {
+    background: #24995d !important;
+    box-shadow: 0 0 15px rgba(66, 232, 139, .25);
+}
+
+/* ==================================================
+   SETTINGS PANEL
+   ================================================== */
+
+.settings-panel {
+    background:
+        linear-gradient(
+            145deg,
+            #102c20,
+            #091b14
+        ) !important;
+
+    border: 1px solid rgba(104, 219, 150, .3) !important;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, .45),
+        0 0 35px rgba(53, 193, 109, .08) !important;
+}
+
+.settings-header {
+    border-bottom: 1px solid rgba(104, 219, 150, .2);
+}
+
+.settings-kicker {
+    color: #7deca8 !important;
+}
+
+.settings-header h2 {
+    color: #f2fff6 !important;
+}
+
+.settings-close {
+    color: #f18a91 !important;
+}
+
+.setting-box {
+    background: rgba(38, 91, 62, .16) !important;
+    border: 1px solid rgba(104, 219, 150, .16) !important;
+    border-radius: 10px !important;
+}
+
+.setting-text strong {
+    color: #edfff3 !important;
+}
+
+.setting-text span {
+    color: #a9c6b4 !important;
+}
+
+/* ==================================================
+   FAVORITES
+   ================================================== */
+
+.favorite-button.favorited {
+    color: #f5d47e !important;
+    filter: drop-shadow(0 0 7px rgba(255, 215, 112, .35));
+}
+
+/* ==================================================
+   NOTIFICATIONS
+   ================================================== */
+
+.theme-notification {
+    background: #123525 !important;
+    border: 1px solid rgba(99, 225, 146, .35) !important;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .3);
+}
+
+.theme-notification strong {
+    color: #f2fff5 !important;
+}
+
+.theme-notification span {
+    color: #b7d7c2 !important;
+}
+
+/* ==================================================
+   SCROLLBAR
+   ================================================== */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #071810;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#287a4d, #16472f);
+    border-radius: 10px;
+    border: 2px solid #071810;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #45c77c;
+}
+
+/* ==================================================
+   SELECTION
+   ================================================== */
+
+::selection {
+    background: rgba(70, 218, 130, .35);
+    color: white;
+}
+
+/* ==================================================
+   MOBILE
+   ================================================== */
+
+@media (max-width: 700px) {
+    .christmas-lights {
+        height: 20px;
+    }
+
+    .christmas-bulb {
+        width: 7px;
+        height: 10px;
+    }
+
+    .winter-label {
+        font-size: 7px;
+        right: 10px;
+        bottom: 8px;
+    }
+
+    .snowflake {
+        text-shadow: 0 0 7px rgba(210, 255, 239, .6);
+    }
+}
+
+/* ==================================================
+   ACCESSIBILITY
+   ================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none;
-  }
+    .snowflake,
+    .christmas-bulb,
+    body::before {
+        animation: none !important;
+    }
 
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-  }
+    .game-card,
+    .game-image img,
+    button {
+        transition: none !important;
+    }
 }
