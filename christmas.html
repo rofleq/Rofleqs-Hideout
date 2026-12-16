@@ -2,193 +2,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#071712">
-    <title>Rofleq's Hideout | Winter Wonderland</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rofleq's Hideout | Christmas</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        html, body {
-            margin: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #071712;
-        }
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #071712;
+}
 
-        iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
+iframe {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 1;
+}
 
-        /* Christmas overlay */
-        #christmas-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 2147483647;
-            pointer-events: none;
-            overflow: hidden;
-        }
+#christmas-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    pointer-events: none;
+    overflow: hidden;
+}
 
-        .snowflake {
-            position: absolute;
-            top: -30px;
-            left: var(--x);
-            color: white;
-            font-size: var(--size);
-            opacity: var(--opacity);
-            text-shadow: 0 0 8px rgba(255,255,255,0.5);
-            animation: snowfall var(--duration) linear var(--delay) infinite;
-            will-change: transform;
-        }
+#snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
 
-        @keyframes snowfall {
-            0% {
-                transform: translate3d(0, -30px, 0) rotate(0deg);
-            }
-            100% {
-                transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
-            }
-        }
+.snowflake {
+    position: absolute;
+    top: -40px;
+    left: var(--x);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: var(--size);
+    opacity: var(--opacity);
+    text-shadow: 0 0 8px white, 0 0 15px #bdeaff;
+    animation: snowfall var(--duration) linear var(--delay) infinite;
+    will-change: transform;
+}
 
-        .christmas-lights {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            display: flex;
-            justify-content: space-around;
-            padding: 0 8px;
-        }
+@keyframes snowfall {
+    from {
+        transform: translate3d(0, -40px, 0) rotate(0deg);
+    }
+    to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
+    }
+}
 
-        .christmas-bulb {
-            width: 11px;
-            height: 17px;
-            border-radius: 50% 50% 45% 45%;
-            margin-top: 8px;
-            animation: glow 1.5s infinite alternate;
-            animation-delay: var(--light-delay);
-        }
+#lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
 
-        .christmas-bulb.red {
-            background: #ff4545;
-            box-shadow: 0 0 12px #ff4545;
-        }
+.bulb {
+    width: 11px;
+    height: 17px;
+    margin-top: 8px;
+    border-radius: 50%;
+    animation: glow 1s infinite alternate;
+    animation-delay: var(--delay);
+}
 
-        .christmas-bulb.green {
-            background: #36ff83;
-            box-shadow: 0 0 12px #36ff83;
-        }
+.red { background: #ff4545; box-shadow: 0 0 12px #ff4545; }
+.green { background: #36ff83; box-shadow: 0 0 12px #36ff83; }
+.gold { background: #ffe16a; box-shadow: 0 0 12px #ffe16a; }
+.blue { background: #5acbff; box-shadow: 0 0 12px #5acbff; }
 
-        .christmas-bulb.gold {
-            background: #ffe16a;
-            box-shadow: 0 0 12px #ffe16a;
-        }
+@keyframes glow {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
 
-        .christmas-bulb.blue {
-            background: #5acbff;
-            box-shadow: 0 0 12px #5acbff;
-        }
-
-        @keyframes glow {
-            from { opacity: 0.55; }
-            to { opacity: 1; }
-        }
-
-        .winter-label {
-            position: absolute;
-            top: 28px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: white;
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px #6effc0;
-            white-space: nowrap;
-        }
-    </style>
+#label {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font: 13px Arial, sans-serif;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #6effc0;
+    white-space: nowrap;
+}
+</style>
 </head>
 
 <body>
 
-    <iframe src="index.html" title="Rofleq's Hideout"></iframe>
+<iframe src="index.html" title="Rofleq's Hideout"></iframe>
 
-    <div id="christmas-overlay">
+<div id="christmas-overlay">
+    <div id="snow"></div>
+    <div id="lights"></div>
+    <div id="label">✦ Merry Christmas! ✦</div>
+</div>
 
-        <div id="snow"></div>
+<script>
+const snow = document.getElementById("snow");
+const flakes = ["❄", "❅", "❆", "✻", "✼", "✧"];
 
-        <div class="christmas-lights" id="lights"></div>
+for (let i = 0; i < 120; i++) {
+    const flake = document.createElement("span");
 
-        <div class="winter-label">
-            ✦ Merry Christmas! ✦
-        </div>
+    flake.className = "snowflake";
+    flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
 
-    </div>
+    flake.style.setProperty("--x", Math.random() * 100 + "vw");
+    flake.style.setProperty("--drift", (Math.random() * 200 - 100) + "px");
+    flake.style.setProperty("--duration", (7 + Math.random() * 13) + "s");
+    flake.style.setProperty("--delay", (-Math.random() * 20) + "s");
+    flake.style.setProperty("--size", (12 + Math.random() * 18) + "px");
+    flake.style.setProperty("--opacity", 0.4 + Math.random() * 0.6);
 
-    <script>
-        const snow = document.getElementById("snow");
-        const lights = document.getElementById("lights");
+    snow.appendChild(flake);
+}
 
-        const flakes = ["❄", "❅", "❆", "✻", "✼", "·", "✧"];
+const lights = document.getElementById("lights");
+const colors = ["red", "green", "gold", "blue"];
 
-        for (let i = 0; i < 75; i++) {
-            const flake = document.createElement("span");
-
-            flake.className = "snowflake";
-            flake.textContent = flakes[
-                Math.floor(Math.random() * flakes.length)
-            ];
-
-            flake.style.setProperty("--x", Math.random() * 100 + "vw");
-            flake.style.setProperty(
-                "--drift",
-                (Math.random() * 180 - 90) + "px"
-            );
-            flake.style.setProperty(
-                "--duration",
-                (9 + Math.random() * 17) + "s"
-            );
-            flake.style.setProperty(
-                "--delay",
-                (-Math.random() * 25) + "s"
-            );
-            flake.style.setProperty(
-                "--size",
-                (9 + Math.random() * 17) + "px"
-            );
-            flake.style.setProperty(
-                "--opacity",
-                0.25 + Math.random() * 0.65
-            );
-
-            snow.appendChild(flake);
-        }
-
-        const colors = ["red", "green", "gold", "blue"];
-
-        for (let i = 0; i < 32; i++) {
-            const bulb = document.createElement("span");
-
-            bulb.className =
-                "christmas-bulb " + colors[i % colors.length];
-
-            bulb.style.setProperty(
-                "--light-delay",
-                (i * 0.13) + "s"
-            );
-
-            lights.appendChild(bulb);
-        }
-    </script>
+for (let i = 0; i < 32; i++) {
+    const bulb = document.createElement("span");
+    bulb.className = "bulb " + colors[i % 4];
+    bulb.style.setProperty("--delay", (i * 0.1) + "s");
+    lights.appendChild(bulb);
+}
+</script>
 
 </body>
 </html>
