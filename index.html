@@ -17,15 +17,20 @@
         href="css/style.css"
     >
 
-    <link 
-        rel="stylesheet" 
-        href="css/christmas.css"
-    >
+    <script>
+    const isChristmas =
+        new URLSearchParams(window.location.search).get("theme") === "christmas";
 
-    <link 
-        rel="stylesheet" 
-        href="christmas.html"
-    >
+    if (isChristmas) {
+        document.documentElement.classList.add("christmas-edition");
+
+        const christmasCSS = document.createElement("link");
+        christmasCSS.rel = "stylesheet";
+        christmasCSS.href = "css/christmas.css";
+
+        document.head.appendChild(christmasCSS);
+    }
+    </script>
 
 </head>
 
@@ -2867,7 +2872,62 @@
 
     </main>
 
+<script>
+if (new URLSearchParams(window.location.search).get("theme") === "christmas") {
 
+    // Snowfall
+    const snow = document.createElement("div");
+    snow.className = "christmas-snow";
+    snow.setAttribute("aria-hidden", "true");
+
+    const flakes = ["❄", "❅", "❆", "✧"];
+
+    for (let i = 0; i < 35; i++) {
+        const flake = document.createElement("span");
+
+        flake.className = "snowflake";
+        flake.textContent = flakes[
+            Math.floor(Math.random() * flakes.length)
+        ];
+
+        flake.style.setProperty("--x", Math.random() * 100 + "vw");
+        flake.style.setProperty("--drift", (Math.random() * 70 - 35) + "px");
+        flake.style.setProperty("--duration", (18 + Math.random() * 17) + "s");
+        flake.style.setProperty("--delay", (-Math.random() * 35) + "s");
+        flake.style.setProperty("--size", (8 + Math.random() * 7) + "px");
+        flake.style.setProperty("--opacity", 0.2 + Math.random() * 0.25);
+
+        snow.appendChild(flake);
+    }
+
+    document.body.appendChild(snow);
+
+    // Christmas lights
+    const lights = document.createElement("div");
+    lights.className = "christmas-lights";
+    lights.setAttribute("aria-hidden", "true");
+
+    const colors = ["red", "green", "gold", "blue"];
+
+    for (let i = 0; i < 32; i++) {
+        const bulb = document.createElement("span");
+
+        bulb.className = "christmas-bulb " + colors[i % 4];
+        bulb.style.setProperty("--light-delay", (i * 0.15) + "s");
+
+        lights.appendChild(bulb);
+    }
+
+    document.body.appendChild(lights);
+
+    // Christmas label
+    const label = document.createElement("div");
+    label.className = "winter-label";
+    label.innerHTML = "<span>✦</span> Merry Christmas! <span>✦</span>";
+
+    document.body.appendChild(label);
+}
+</script>
 
     <script src="js/settings.js"></script>
 
