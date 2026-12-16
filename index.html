@@ -12,6 +12,29 @@
 
     <title>Rofleq's Hideout</title>
 
+    <script>
+    const today = new Date();
+
+    // Automatically enable Christmas throughout December
+    const isDecember = today.getMonth() === 11;
+
+    // Optional: allow manually enabling Christmas with ?theme=christmas
+    const forceChristmas =
+        new URLSearchParams(window.location.search).get("theme") === "christmas";
+
+    const isChristmas = isDecember || forceChristmas;
+
+    if (isChristmas) {
+        document.documentElement.classList.add("christmas-edition");
+
+        const christmasCSS = document.createElement("link");
+        christmasCSS.rel = "stylesheet";
+        christmasCSS.href = "css/christmas.css";
+
+        document.head.appendChild(christmasCSS);
+    }
+</script>
+
     <link
         rel="stylesheet"
         href="css/style.css"
@@ -2873,7 +2896,10 @@
     </main>
 
 <script>
-if (new URLSearchParams(window.location.search).get("theme") === "christmas") {
+if (
+    new Date().getMonth() === 11 ||
+    new URLSearchParams(window.location.search).get("theme") === "christmas"
+) {
 
     // Snowfall
     const snow = document.createElement("div");
